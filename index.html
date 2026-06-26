@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PulseBoard Dashboard</title>
+
+<link href="bootstrap (1).css" rel="stylesheet">
+
+<style>
+body{
+    background:#f4f6f9;
+}
+
+.sidebar{
+    min-height:100vh;
+    background:#212529;
+}
+
+.sidebar .list-group-item{
+    background:transparent;
+    color:white;
+    border:none;
+}
+
+.sidebar .active{
+    background:#0d6efd !important;
+}
+
+.metric-card{
+    border:none;
+    border-radius:15px;
+}
+
+.service-row{
+    cursor:pointer;
+}
+
+.recent-alert{
+    border-left:4px solid red;
+}
+
+.placeholder-box{
+    height:100px;
+}
+</style>
+</head>
+<body>
+
+<div class="container-fluid">
+<div class="row">
+
+    <div class="col-md-2 sidebar p-3">
+
+        <h3 class="text-white mb-4">PulseBoard</h3>
+
+        <div class="list-group">
+            <a class="list-group-item active">Overview</a>
+            <a class="list-group-item">Services</a>
+            <a class="list-group-item">Alerts</a>
+            <a class="list-group-item">Logs</a>
+            <a class="list-group-item">Settings</a>
+        </div>
+
+    </div>
+
+    <div class="col-md-10 p-4">
+
+        <div class="d-flex justify-content-between mb-4">
+            <h2>Infrastructure Dashboard</h2>
+
+            <button class="btn btn-primary">
+                <span class="spinner-border spinner-border-sm"></span>
+                Refresh
+            </button>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-3">
+                <div class="card metric-card shadow p-3">
+                    <h6>CPU Usage</h6>
+                    <h2>65%</h2>
+
+                    <div class="progress">
+                        <div class="progress-bar bg-success" style="width:65%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card metric-card shadow p-3">
+                    <h6>Memory</h6>
+                    <h2>78%</h2>
+
+                    <div class="progress">
+                        <div class="progress-bar bg-warning" style="width:78%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card metric-card shadow p-3">
+                    <h6>Disk</h6>
+                    <h2>90%</h2>
+
+                    <div class="progress">
+                        <div class="progress-bar bg-danger" style="width:90%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card metric-card shadow p-3">
+                    <h6>Network</h6>
+                    <h2>45%</h2>
+
+                    <div class="progress">
+                        <div class="progress-bar bg-success" style="width:45%"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row mt-5">
+
+            <div class="col-lg-8">
+
+                <div class="card shadow">
+                    <div class="card-header">
+                        <h5>Services</h5>
+                    </div>
+
+                    <div class="list-group list-group-flush">
+
+                        <div class="list-group-item service-row">
+                            API Gateway
+                            <span class="badge bg-success float-end">
+                                Operational
+                            </span>
+                        </div>
+
+                        <div class="list-group-item service-row">
+                            Database Server
+                            <span class="badge bg-warning float-end">
+                                Degraded
+                            </span>
+                        </div>
+
+                        <div class="list-group-item service-row">
+                            Auth Service
+                            <span class="badge bg-danger float-end">
+                                Down
+                            </span>
+                        </div>
+
+                        <div class="list-group-item service-row">
+                            Storage Service
+                            <span class="badge bg-success float-end">
+                                Operational
+                            </span>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="card shadow">
+                    <div class="card-header">
+                        <h5>Recent Alerts</h5>
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="p-2 mb-3 recent-alert">
+                            Database latency increased.
+                        </div>
+
+                        <div class="p-2 mb-3 recent-alert">
+                            Disk usage crossed 85%.
+                        </div>
+
+                        <div class="p-2 recent-alert">
+                            Auth service unavailable.
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+</div>
+</body>
+</html>
